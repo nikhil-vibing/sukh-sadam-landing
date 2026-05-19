@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #F6EDDD;
+    color: #1A1F1A;
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02", "cv11";
+  }
+
+  ::selection {
+    background-color: #1F3A2B;
+    color: #F6EDDD;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F6EDDD;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1F3A2B;
+    border-radius: 5px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-feature-settings: "ss01", "calt", "liga";
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .noise-bg {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.10 0 0 0 0 0.14 0 0 0 0 0.10 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hairline {
+    border-top: 1px solid rgba(26, 31, 26, 0.12);
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid rgba(26, 31, 26, 0.12);
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  @keyframes draw {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .animate-draw {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 2.5s ease-out forwards;
+  }
+
+  @keyframes breath {
+    0%, 100% {
+      font-variation-settings: "wght" 440, "opsz" 144, "SOFT" 35;
+    }
+    50% {
+      font-variation-settings: "wght" 500, "opsz" 144, "SOFT" 15;
+    }
+  }
+
+  .breath {
+    animation: breath 7s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+    font-variation-settings: "wght" 470, "opsz" 144, "SOFT" 25;
+  }
+
+  .hairline-grid {
+    background-image:
+      linear-gradient(to right, rgba(26,31,26,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(26,31,26,0.05) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+    .breath {
+      animation: none;
+      font-variation-settings: "wght" 470, "opsz" 144, "SOFT" 25;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest-600 px-6 py-3.5 text-sm font-medium tracking-wide text-paper transition-all duration-300 hover:bg-forest-700 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-transparent px-6 py-3.5 text-sm font-medium tracking-wide text-ink transition-all duration-300 hover:border-ink/40 hover:bg-ink/[0.03];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-paper-50/60 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-soft backdrop-blur-sm;
+  }
+
+  .display-headline {
+    @apply font-display font-light tracking-tightest leading-[0.95];
+  }
+}
