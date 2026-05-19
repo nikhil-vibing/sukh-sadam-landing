@@ -9,8 +9,8 @@ export const PHOTOS = {
   drMenon: `${base}1607746882042-944635dfe10e${opts}`,
   drIyer: `${base}1580489944761-15a19d654956${opts}`,
   founder: `${base}1531427186611-ecfd6d936c79${opts}`,
-  clinicalLead: `${base}1463335361701-e90f4c5045d0${opts}`,
-  leadCounselor: `${base}1701721865389-9935778b40e3${opts}`,
+  clinicalLead: `${base}1623854767648-e7bb8009f0db${opts}`,
+  leadCounselor: `${base}1717730798531-6a62ed43b871${opts}`,
   trustWoman: `${base}1622207691293-5cd80466dab3${opts}`,
   trustMan: `${base}1599566150163-29194dcaad36${opts}`,
 };
